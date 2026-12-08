@@ -57,6 +57,14 @@ class SafetyMartSystem {
     });
   }
 
+  // ฟังก์ชันช่วยแสดงรูปจริง (หากไม่มีรูปหรือโหลดพลาด จะสลับเป็นไอคอนอัตโนมัติ)
+  renderProductVisual(prod, maxHeightPx, iconFontSizePx) {
+    if (prod.image && prod.image.trim() !== '') {
+      return `<img src="${prod.image}" alt="${prod.name}" style="max-width:100%; max-height:${maxHeightPx}px; object-fit:contain; display:block; margin:0 auto;" onerror="this.outerHTML='<span style=\\'font-size:${iconFontSizePx}px;\\'>${prod.icon}</span>'">`;
+    }
+    return `<span style="font-size:${iconFontSizePx}px;">${prod.icon}</span>`;
+  }
+
   switchFilterMode(mode) {
     this.filterMode = mode;
     this.activeFilterId = this.db.filters[mode][0].id;
@@ -138,11 +146,10 @@ class SafetyMartSystem {
     const prodWrap = document.getElementById('res-prods');
     prodWrap.innerHTML = activeGroup.productIds.map(pid => {
       const p = this.db.products[pid];
-      const cat = this.db.categories[p.catId];
       return `
         <div class="prod-card">
           <div>
-            <div class="prod-thumb">${p.image ? `<img src="${p.image}">` : `<span style="font-size:34px;">${p.icon}</span>`}</div>
+            <div class="prod-thumb" style="padding:6px;">${this.renderProductVisual(p, 70, 34)}</div>
             <span class="std-tag">${p.std}</span>
             <h4 class="prod-name">${p.name}</h4>
             <p class="prod-sku">${p.brand} · ${p.sku}</p>
@@ -208,7 +215,9 @@ class SafetyMartSystem {
             <th class="row-label">หัวข้อเปรียบเทียบ</th>
             ${prods.map(p => `
               <th>
-                <div style="font-size:30px; margin-bottom:4px;">${p.icon}</div>
+                <div style="height:64px; display:flex; align-items:center; justify-content:center; margin-bottom:6px;">
+                  ${this.renderProductVisual(p, 60, 30)}
+                </div>
                 <div style="font-size:12px; color:#1b7a43; font-weight:800;">${p.brand}</div>
                 <div style="font-size:15px; font-weight:800;">${p.name}</div>
                 <div style="font-size:12px; color:#64748b; font-weight:400;">SKU: ${p.sku}</div>
@@ -270,11 +279,11 @@ class SafetyMartSystem {
     document.getElementById('comp-table-wrap').scrollIntoView({ behavior: 'smooth' });
   }
 
-  /* Modal & RFQ */
+  /* Modal แสดงรูปสินค้าจริงขนาดใหญ่ */
   openModal(pid) {
     const p = this.db.products[pid];
     const cat = this.db.categories[p.catId];
-    document.getElementById('m-icon').innerHTML = `<span style="font-size:52px;">${p.icon}</span>`;
+    document.getElementById('m-icon').innerHTML = this.renderProductVisual(p, 160, 56);
     document.getElementById('m-std').textContent = p.std;
     document.getElementById('m-title').textContent = p.name;
     document.getElementById('m-sku').textContent = `${p.brand} · รหัส ${p.sku}`;
