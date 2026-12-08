@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafetyMart Smart System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Sarabun', sans-serif; }
+    body { margin: 0; padding: 12px; background: #ffffff; color: #1e293b; }
+    .container { max-width: 1140px; margin: 0 auto; }
+
+    /* Hero + Main App Switcher */
+    .hero {
+      background: linear-gradient(135deg, #0d3b26 0%, #155738 100%);
+      border-radius: 16px; padding: 32px 24px; color: #ffffff; margin-bottom: 20px;
+      text-align: center; box-shadow: 0 10px 25px rgba(13, 59, 38, 0.14);
+    }
+    .hero h1 { margin: 0 0 6px 0; font-size: 30px; font-weight: 800; }
+    .hero p { margin: 0 0 20px 0; font-size: 15px; color: #d1fae5; }
+    .search-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px; }
+    .search-input {
+      width: 100%; max-width: 440px; padding: 12px 16px; border-radius: 8px;
+      border: none; font-size: 15px; outline: none;
+    }
+    .btn-gold {
+      background: #f3c669; color: #0f172a; text-decoration: none; padding: 12px 20px;
+      border-radius: 8px; font-weight: 700; font-size: 14px; display: inline-flex; align-items: center;
+    }
+
+    /* Main System Tabs */
+    .main-nav {
+      display: inline-flex; background: rgba(0,0,0,0.25); padding: 5px; border-radius: 12px; gap: 6px;
+    }
+    .main-nav-btn {
+      padding: 10px 20px; border: none; border-radius: 8px; font-size: 15px; font-weight: 700;
+      cursor: pointer; background: transparent; color: #d1fae5; transition: 0.2s;
+    }
+    .main-nav-btn.active { background: #ffffff; color: #0d3b26; }
+
+    /* Sub-mode bar */
+    .mode-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+    .tabs { display: inline-flex; background: #f1f5f9; padding: 4px; border-radius: 10px; border: 1px solid #e2e8f0; }
+    .tab-btn {
+      padding: 8px 16px; border: none; background: transparent; border-radius: 7px;
+      font-size: 14px; font-weight: 600; color: #64748b; cursor: pointer;
+    }
+    .tab-btn.active { background: #ffffff; color: #0d3b26; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+
+    /* Filters */
+    .filter-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
+    .filter-btn {
+      background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 13px 15px;
+      text-align: left; font-size: 15px; font-weight: 600; color: #1e293b; cursor: pointer;
+      display: flex; align-items: center; gap: 10px; transition: 0.2s;
+    }
+    .filter-btn:hover { border-color: #155738; background: #f8fafc; }
+    .filter-btn.active { background: #0d3b26; border-color: #0d3b26; color: #ffffff; }
+
+    /* Result Box */
+    .result-box {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 16px; padding: 24px;
+      display: grid; grid-template-columns: 1fr 1.1fr; gap: 24px; align-items: start;
+    }
+    .cat-list { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 18px; }
+    .cat-card {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 16px;
+      text-decoration: none; color: #1e293b; font-weight: 600; font-size: 14px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cat-card:hover { border-color: #0d3b26; color: #0d3b26; }
+
+    .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .prod-card {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .prod-thumb {
+      height: 82px; background: #f1f5f9; border-radius: 8px; display: flex;
+      align-items: center; justify-content: center; margin-bottom: 10px;
+    }
+    .std-tag {
+      display: inline-block; background: #e0f2fe; color: #0369a1; font-size: 11px;
+      font-weight: 700; padding: 2px 7px; border-radius: 4px; margin-bottom: 6px;
+    }
+    .prod-name { margin: 0 0 4px 0; font-size: 14px; font-weight: 700; }
+    .prod-sku { margin: 0 0 12px 0; font-size: 12px; color: #64748b; }
+    .prod-actions { display: flex; gap: 6px; }
+    .btn-spec {
+      flex: 1; background: #ffffff; font-size: 12px; font-weight: 700; color: #0d3b26;
+      border: 1px solid #cbd5e1; padding: 6px 8px; border-radius: 6px; cursor: pointer; text-align: center;
+    }
+    .btn-add-rfq {
+      background: #1b7a43; color: #ffffff; border: none; padding: 6px 10px; border-radius: 6px;
+      font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+
+    /* Comparator Styles */
+    .xref-panel {
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px; padding: 20px; margin-bottom: 20px;
+    }
+    .xref-select { width: 100%; max-width: 560px; padding: 11px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; font-weight: 600; }
+    .xref-res-box {
+      margin-top: 14px; background: #ffffff; border: 1px solid #86efac; border-radius: 10px;
+      padding: 14px 18px; display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip-btn {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 20px;
+      padding: 7px 14px; font-size: 13px; cursor: pointer;
+    }
+    .chip-btn.selected { background: #0d3b26; border-color: #0d3b26; color: #ffffff; }
+    .table-wrap { width: 100%; overflow-x: auto; border: 1px solid #cbd5e1; border-radius: 12px; }
+    .spec-table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    .spec-table th, .spec-table td { padding: 14px; border-bottom: 1px solid #e2e8f0; border-right: 1px solid #e2e8f0; text-align: center; font-size: 14px; }
+    .spec-table .row-label { background: #f8fafc; font-weight: 700; text-align: left; width: 170px; }
+
+    /* Quick Site Navigation Footer */
+    .quick-links {
+      margin-top: 22px; padding: 14px 18px; background: #f8fafc; border: 1px solid #e2e8f0;
+      border-radius: 12px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; font-size: 13px;
+    }
+    .quick-links a { color: #0d3b26; font-weight: 700; text-decoration: none; }
+    .quick-links a:hover { text-decoration: underline; }
+
+    /* RFQ Drawer & Modal */
+    .rfq-bar {
+      margin-top: 18px; background: #0f172a; color: #ffffff; border-radius: 12px;
+      padding: 15px 20px; display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+    }
+    .rfq-bar.show { display: flex; }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15,23,42,0.6); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: #ffffff; border-radius: 16px; max-width: 450px; width: 100%; padding: 24px; position: relative; }
+
+    @media (max-width: 900px) {
+      .filter-grid { grid-template-columns: repeat(2, 1fr); }
+      .result-box { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="sm-root">
+  <div class="hero">
+    <h1>ศูนย์ช่วยเลือกและเทียบสเปกอุปกรณ์เซฟตี้</h1>
+    <p>ค้นหาตามอุตสาหกรรม ความเสี่ยงหน้างาน หรือเปรียบเทียบสเปกรุ่นต่อรุ่นสำหรับโรงงาน</p>
+    <div class="search-row">
+      <input type="text" id="live-search" class="search-input" placeholder="พิมพ์ค้นหาทันที (เช่น Martor, EN388, สารเคมี, มีดเซฟตี้)...">
+      <a href="https://www.safetymart.store/รวมสินค้า" target="_top" class="btn-gold">ดูสินค้าทั้งหมด ↗</a>
+    </div>
+    <div class="main-nav">
+      <button type="button" class="main-nav-btn active" data-tab="selector">🧭 โปรแกรมช่วยเลือกสินค้า</button>
+      <button type="button" class="main-nav-btn" data-tab="compare">⚖️ เทียบเท่ารุ่น & เปรียบเทียบสเปก</button>
+    </div>
+  </div>
+
+  <!-- โหมดที่ 1: โปรแกรมช่วยเลือกสินค้า -->
+  <div id="view-selector">
+    <div class="mode-bar">
+      <h2 id="filter-heading" style="font-size:19px; margin:0;">เลือกตามอุตสาหกรรม (8 กลุ่ม)</h2>
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="btn-mode-ind">🏭 ตามอุตสาหกรรม</button>
+        <button type="button" class="tab-btn" id="btn-mode-haz">⚠️ ตามความเสี่ยงหน้างาน</button>
+      </div>
+    </div>
+    <div class="filter-grid" id="filter-grid"></div>
+
+    <div class="result-box">
+      <div>
+        <h2 id="res-title" style="margin:0 0 4px 0; font-size:22px;">-</h2>
+        <p id="res-desc" style="margin:0 0 16px 0; font-size:14px; color:#64748b;">-</p>
+        <div class="cat-list" id="res-cats"></div>
+      </div>
+      <div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:15px;">ชุดอุปกรณ์มาตรฐานแนะนำ</strong>
+          <span style="background:#fef3c7; color:#92400e; font-size:11px; font-weight:700; padding:2px 8px; border-radius:12px;">RECOMMENDED</span>
+        </div>
+        <div class="prod-grid" id="res-prods"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- โหมดที่ 2: เทียบเท่ารุ่น & เปรียบเทียบสเปก -->
+  <div id="view-compare" style="display:none;">
+    <div class="xref-panel">
+      <strong style="display:block; font-size:16px; margin-bottom:8px;">🔄 เทียบเท่ารุ่นจากอุปกรณ์เดิมที่ใช้อยู่:</strong>
+      <select id="xref-select" class="xref-select"></select>
+      <div class="xref-res-box" id="xref-res-box">
+        <div>
+          <div style="font-size:13px; color:#dc2626;">⚠️ จุดเสี่ยงแบบเดิม: <span id="xref-risk"></span></div>
+          <div style="font-size:15px; font-weight:700; color:#0d3b26; margin-top:3px;">✅ รุ่นแนะนำ: <span id="xref-rec"></span></div>
+        </div>
+        <button type="button" id="btn-push-compare" style="background:#0d3b26; color:#fff; border:none; padding:9px 14px; border-radius:8px; font-weight:700; cursor:pointer;">ดึงลงตารางเทียบสเปก ↓</button>
+      </div>
+    </div>
+
+    <h3 style="font-size:16px; margin:0 0 10px 0;">เลือกรุ่นสินค้าวางเทียบสเปก (สูงสุด 3 รุ่น):</h3>
+    <div class="chip-wrap" id="comp-chips"></div>
+    <div class="table-wrap" id="comp-table-wrap"></div>
+  </div>
+
+  <!-- แถบรวมรายการขอราคา -->
+  <div class="rfq-bar" id="rfq-bar">
+    <div>
+      <strong>📋 รายการขอใบเสนอราคา (<span id="rfq-count">0</span> รายการ):</strong>
+      <div id="rfq-text" style="font-size:13px; color:#cbd5e1; margin-top:3px;"></div>
+    </div>
+    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+      <button type="button" id="btn-rfq-line" style="background:#06c755; color:#fff; border:none; padding:9px 15px; border-radius:8px; font-weight:700; cursor:pointer;">ส่งเข้า LINE OA ทันที</button>
+      <button type="button" id="btn-rfq-copy" style="background:#f3c669; color:#0f172a; border:none; padding:9px 15px; border-radius:8px; font-weight:700; cursor:pointer;">คัดลอกรายการ</button>
+      <button type="button" id="btn-rfq-clear" style="background:transparent; border:1px solid #475569; color:#cbd5e1; padding:8px 12px; border-radius:8px; cursor:pointer;">ล้าง</button>
+    </div>
+  </div>
+
+  <!-- ลิงก์เชื่อมโยงหน้าสำคัญทั้งเว็บตาม Sitemap -->
+  <div class="quick-links">
+    <span>ลิงก์ด่วนสำหรับฝ่ายจัดซื้อและ จป.:</span>
+    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+      <a href="https://www.safetymart.store/ศูนย์ดาวน์โหลด" target="_top">📖 เปิดแคตตาล็อกออนไลน์ 167 หน้า</a>
+      <a href="https://www.safetymart.store/วิธีการขอราคา" target="_top">📄 ขั้นตอนการขอใบเสนอราคา</a>
+      <a href="https://www.safetymart.store/faq" target="_top">❓ คำถามที่พบบ่อย (FAQ)</a>
+      <a href="https://www.safetymart.store/contact" target="_top">📞 ติดต่อฝ่ายขาย</a>
+    </div>
+  </div>
+</div>
+
+<!-- Modal ดูสเปกด่วน -->
+<div class="modal-backdrop" id="spec-modal">
+  <div class="modal-card">
+    <button type="button" id="modal-close" style="position:absolute; top:12px; right:14px; border:none; background:#f1f5f9; width:30px; height:30px; border-radius:50%; cursor:pointer;">✕</button>
+    <div id="m-icon" style="text-align:center; background:#f8fafc; padding:16px; border-radius:12px; margin-bottom:12px;"></div>
+    <span class="std-tag" id="m-std"></span>
+    <h3 id="m-title" style="margin:4px 0;"></h3>
+    <p id="m-sku" style="margin:0 0 12px 0; font-size:13px; color:#64748b;"></p>
+    <ul id="m-details" style="padding-left:18px; font-size:14px; line-height:1.6; color:#334155; margin-bottom:16px;"></ul>
+    <div style="display:flex; gap:8px;">
+      <a id="m-cat-link" href="#" target="_top" class="btn-spec" style="text-decoration:none; padding:10px;">ไปที่หมวดสินค้า ↗</a>
+      <button type="button" id="m-add-btn" class="btn-add-rfq" style="flex:1; padding:10px;">+ เพิ่มลงรายการขอราคา</button>
+    </div>
+  </div>
+</div>
+
+<script src="./app.js"></script>
+</body>
+</html>
