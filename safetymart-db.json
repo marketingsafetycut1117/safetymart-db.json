@@ -1,0 +1,208 @@
+{
+  "siteMap": {
+    "home": "https://www.safetymart.store",
+    "allProducts": "https://www.safetymart.store/รวมสินค้า",
+    "selector": "https://www.safetymart.store/โปรแกรมช่วยเลือกสินค้า",
+    "downloadCenter": "https://www.safetymart.store/ศูนย์ดาวน์โหลด",
+    "howToQuote": "https://www.safetymart.store/วิธีการขอราคา",
+    "contact": "https://www.safetymart.store/ติดต่อเรา",
+    "faq": "https://www.safetymart.store/faq",
+    "news": "https://www.safetymart.store/categoryblog/2305/news",
+    "lineOaId": "@safetymart"
+  },
+  "categories": {
+    "3403": { "id": "3403", "name": "อุปกรณ์ป้องกันมือและแขน", "icon": "🧤", "url": "https://www.safetymart.store/category/3403/อุปกรณ์ป้องกันมือและแขน" },
+    "3404": { "id": "3404", "name": "อุปกรณ์ป้องกันดวงตา", "icon": "🥽", "url": "https://www.safetymart.store/category/3404/อุปกรณ์ป้องกันดวงตา" },
+    "3405": { "id": "3405", "name": "อุปกรณ์ป้องกันเท้า", "icon": "🥾", "url": "https://www.safetymart.store/category/3405/อุปกรณ์ป้องกันเท้า" },
+    "3406": { "id": "3406", "name": "อุปกรณ์ป้องกันระบบทางเดินหายใจ", "icon": "😷", "url": "https://www.safetymart.store/category/3406/อุปกรณ์ป้องกันระบบทางเดินหายใจ" },
+    "3407": { "id": "3407", "name": "อุปกรณ์ป้องกันศีรษะและใบหน้า", "icon": "⛑️", "url": "https://www.safetymart.store/category/3407/อุปกรณ์ป้องกันศีรษะและใบหน้า" },
+    "3408": { "id": "3408", "name": "อุปกรณ์ป้องกันการตกจากที่สูง", "icon": "🦺", "url": "https://www.safetymart.store/category/3408/อุปกรณ์ป้องกันการตกจากที่สูง" },
+    "3409": { "id": "3409", "name": "อุปกรณ์ป้องกันร่างกาย", "icon": "🥼", "url": "https://www.safetymart.store/category/3409/อุปกรณ์ป้องกันร่างกาย" },
+    "3410": { "id": "3410", "name": "อุปกรณ์ป้องกันความปลอดภัยอื่น ๆ", "icon": "🔒", "url": "https://www.safetymart.store/category/3410/อุปกรณ์ป้องกันความปลอดภัยอื่น-ๆ" },
+    "3411": { "id": "3411", "name": "มีดคัตเตอร์เซฟตี้และใบมีด", "icon": "🔪", "url": "https://www.safetymart.store/category/3411/มีดคัตเตอร์เซฟตี้และใบมีด" }
+  },
+  "filters": {
+    "industry": [
+      {
+        "id": "auto", "icon": "🚗", "name": "ยานยนต์",
+        "desc": "งานประกอบชิ้นส่วน งานปั๊มขึ้นรูปโลหะ และงานซ่อมบำรุง",
+        "catIds": ["3403", "3404", "3411", "3410"],
+        "productIds": ["showa-130", "martor-secunorm-500", "dglove-cut-f"]
+      },
+      {
+        "id": "machine", "icon": "⚙️", "name": "เครื่องจักร",
+        "desc": "งานกลึง งานเชื่อม และงานซ่อมบำรุงเครื่องจักรกลหนัก",
+        "catIds": ["3410", "3405", "3403", "3407"],
+        "productIds": ["loto-kit", "asguard-beat", "dglove-cut-f"]
+      },
+      {
+        "id": "packaging", "icon": "📦", "name": "บรรจุภัณฑ์",
+        "desc": "งานกรีดกล่อง ตัดฟิล์มยืด แกะสายรัด และคลังสินค้า",
+        "catIds": ["3411", "3403", "3409", "3405"],
+        "productIds": ["martor-secumax-350", "martor-secunorm-500", "dglove-pu"]
+      },
+      {
+        "id": "petro", "icon": "🧪", "name": "ปิโตรเคมี",
+        "desc": "งานสารเคมีอันตราย ไอระเหยสารอินทรีย์ และพื้นที่อับอากาศ",
+        "catIds": ["3406", "3409", "3403", "3404"],
+        "productIds": ["honeywell-75001l", "synos-1221", "showa-130"]
+      },
+      {
+        "id": "construction", "icon": "🏗️", "name": "ก่อสร้าง",
+        "desc": "งานโครงสร้าง งานบนที่สูง และงานภาคสนาม",
+        "catIds": ["3407", "3408", "3405", "3409"],
+        "productIds": ["harness-pro", "asguard-beat", "mk-9600-n95vov"]
+      },
+      {
+        "id": "logistics", "icon": "🚚", "name": "ขนส่งและโลจิสติกส์",
+        "desc": "งานคลังสินค้า การโหลดสินค้า และขับรถโฟล์คลิฟท์",
+        "catIds": ["3411", "3409", "3403", "3405"],
+        "productIds": ["martor-secumax-350", "asguard-beat", "dglove-pu"]
+      },
+      {
+        "id": "food", "icon": "🍲", "name": "อาหารและเครื่องดื่ม",
+        "desc": "ไลน์ผลิตอาหาร ห้องเย็น และมาตรฐาน GMP / HACCP",
+        "catIds": ["3411", "3403", "3405", "3406"],
+        "productIds": ["slice-10550", "nitrile-food", "martor-secumax-350"]
+      },
+      {
+        "id": "electronics", "icon": "🔌", "name": "อิเล็กทรอนิกส์",
+        "desc": "งานประกอบแผงวงจร ห้องคลีนรูม และป้องกันไฟฟ้าสถิต (ESD)",
+        "catIds": ["3403", "3405", "3406", "3411"],
+        "productIds": ["slice-10550", "esd-glove", "mk-9600-n95vov"]
+      }
+    ],
+    "hazard": [
+      {
+        "id": "cut", "icon": "🔪", "name": "งานตัด / ของมีคม",
+        "desc": "ลดอุบัติเหตุใบมีดบาดมือในไลน์ผลิตและคลังสินค้า",
+        "catIds": ["3411", "3403", "3409"],
+        "productIds": ["martor-secumax-350", "martor-secunorm-500", "slice-10550", "dglove-cut-f"]
+      },
+      {
+        "id": "chem", "icon": "☣️", "name": "สารเคมี / ฝุ่นพิษ",
+        "desc": "ป้องกันไอระเหย ฝุ่นละอองขนาดเล็ก และการสัมผัสสารเคมี",
+        "catIds": ["3406", "3403", "3404", "3409"],
+        "productIds": ["honeywell-75001l", "mk-9600-n95vov", "showa-130", "synos-1221"]
+      },
+      {
+        "id": "height", "icon": "🧗", "name": "งานบนที่สูง",
+        "desc": "ป้องกันการพลัดตกจากที่สูง งานซ่อมบำรุงโครงสร้าง",
+        "catIds": ["3408", "3407", "3405"],
+        "productIds": ["harness-pro", "asguard-beat"]
+      },
+      {
+        "id": "loto", "icon": "🔒", "name": "งานซ่อมบำรุง / เครื่องจักร",
+        "desc": "ป้องกันอันตรายจากการเปิดเครื่องจักรโดยไม่ตั้งใจและแรงกระแทก",
+        "catIds": ["3410", "3405", "3407", "3404"],
+        "productIds": ["loto-kit", "asguard-beat", "synos-1221"]
+      }
+    ]
+  },
+  "crossRef": [
+    { "oldItem": "คัตเตอร์ทั่วไป / ใบมีดหัก (Snap-off)", "risk": "เสี่ยงใบมีดหักกระเด็นเข้าตา และใบมีดค้างเสี่ยงบาดมือ", "recId": "martor-secunorm-500" },
+    { "oldItem": "กรีดกล่อง / ตัดฟิล์มยืด / แกะสายรัด", "risk": "ใบมีดกรีดโดนสินค้าด้านในเสียหาย และบาดมือพนักงาน", "recId": "martor-secumax-350" },
+    { "oldItem": "มีดตัดในไลน์อาหาร / คลีนรูม / งานไฟฟ้า", "risk": "ใบมีดเหล็กเป็นสนิมปนเปื้อน หรือนำไฟฟ้า", "recId": "slice-10550" },
+    { "oldItem": "ถุงมือผ้าทั่วไปสำหรับจับแผ่นเหล็ก/ของมีคม", "risk": "ถุงมือขาดง่าย ป้องกันคมบาดไม่ได้", "recId": "dglove-cut-f" }
+  ],
+  "products": {
+    "martor-secunorm-500": {
+      "id": "martor-secunorm-500", "catId": "3411", "brand": "MARTOR",
+      "name": "มีดเซฟตี้ SECUNORM 500", "sku": "50000110", "icon": "🔪", "image": "",
+      "std": "GS-Certified (เยอรมนี)", "safetyLevel": "สูง (ใบมีดเด้งกลับอัตโนมัติ)",
+      "mechanism": "ใบมีดดึงกลับเองทันทีเมื่อพ้นชิ้นงาน", "spec": "ระยะตัด 17 มม. เปลี่ยนใบมีดไม่ต้องใช้เครื่องมือ",
+      "bestFor": "กรีดกล่องหนา, ตัดแผ่นพลาสติก, งานคลังสินค้า"
+    },
+    "martor-secumax-350": {
+      "id": "martor-secumax-350", "catId": "3411", "brand": "MARTOR",
+      "name": "มีดเซฟตี้ซ่อนใบมีด SECUMAX 350", "sku": "350001", "icon": "✂️", "image": "",
+      "std": "GS-Certified (เยอรมนี)", "safetyLevel": "สูงสุด (ซ่อนใบมีด 100%)",
+      "mechanism": "ซ่อนใบมีดมิดชิด นิ้วมือไม่สัมผัสคมมีด", "spec": "ระยะตัด 6 มม. หัวใบมีด 2 คม พร้อมช่องกรีดเทปกาว",
+      "bestFor": "ตัดฟิล์มยืด, สายรัด PP/PET, กรีดกล่องกันสินค้าเสียหาย"
+    },
+    "slice-10550": {
+      "id": "slice-10550", "catId": "3411", "brand": "SLICE",
+      "name": "มีดเซฟตี้ใบมีดเซรามิก Manual Utility", "sku": "10550", "icon": "🔪", "image": "",
+      "std": "Finger-Friendly®", "safetyLevel": "สูง (ใบมีดเซรามิกมนพิเศษ)",
+      "mechanism": "ใบมีดเซรามิกไม่เป็นสนิม ไม่นำไฟฟ้า", "spec": "ระยะตัด 19 มม. คมทนนานกว่าเหล็ก 11 เท่า",
+      "bestFor": "ไลน์อาหาร, ห้องคลีนรูม, งานอิเล็กทรอนิกส์"
+    },
+    "showa-130": {
+      "id": "showa-130", "catId": "3403", "brand": "SHOWA",
+      "name": "ถุงมือป้องกันสารเคมี รุ่น 130", "sku": "21SWA130", "icon": "🧤", "image": "",
+      "std": "EN388 / EN374", "safetyLevel": "ทนสารเคมีและน้ำมัน",
+      "mechanism": "เคลือบผิวกันลื่น จับชิ้นงานเปียกได้มั่นคง", "spec": "ขนาด S / M / L",
+      "bestFor": "งานประกอบชิ้นส่วนเปื้อนน้ำมัน, งานสัมผัสสารเคมี"
+    },
+    "dglove-cut-f": {
+      "id": "dglove-cut-f", "catId": "3403", "brand": "D GLOVE",
+      "name": "ถุงมือกันบาด HPPE Cut Level F", "sku": "DG-CUTF-PU", "icon": "🧤", "image": "",
+      "std": "EN388:2016 (4X44F)", "safetyLevel": "กันบาดระดับสูงสุด (Level F)",
+      "mechanism": "เส้นใย HPPE ผสมใยเหล็ก เคลือบ PU กันลื่น", "spec": "ขนาด S / M / L / XL",
+      "bestFor": "งานปั๊มขึ้นรูปโลหะ, งานกระจก, งานจับของมีคม"
+    },
+    "dglove-pu": {
+      "id": "dglove-pu", "catId": "3403", "brand": "D GLOVE",
+      "name": "ถุงมือไนลอนเคลือบ PU ฝ่ามือ", "sku": "DG-PU-PALM", "icon": "🧤", "image": "",
+      "std": "EN388 Level 1", "safetyLevel": "กันลื่นและหยิบจับแม่นยำ",
+      "mechanism": "เคลือบ PU ระบายอากาศดี ไม่มีขุยผ้า", "spec": "ขนาด S / M / L",
+      "bestFor": "งานแพ็กกิ้ง, งานประกอบชิ้นส่วนขนาดเล็ก"
+    },
+    "esd-glove": {
+      "id": "esd-glove", "catId": "3403", "brand": "D GLOVE",
+      "name": "ถุงมือป้องกันไฟฟ้าสถิต ESD Top Fit", "sku": "DG-ESD-TOP", "icon": "🧤", "image": "",
+      "std": "ESD Safe", "safetyLevel": "ป้องกันไฟฟ้าสถิตในงานอิเล็กทรอนิกส์",
+      "mechanism": "ทอผสมเส้นใยคาร์บอน เคลือบ PU ปลายนิ้ว", "spec": "ขนาด S / M / L",
+      "bestFor": "ประกอบแผงวงจร PCB, ห้องคลีนรูม"
+    },
+    "nitrile-food": {
+      "id": "nitrile-food", "catId": "3403", "brand": "NITRILE",
+      "name": "ถุงมือไนไตรสีฟ้า Food Grade ไม่มีแป้ง", "sku": "NT-BLUE-FG", "icon": "🧤", "image": "",
+      "std": "Food Grade / EN374", "safetyLevel": "ปลอดภัยต่อการสัมผัสอาหาร",
+      "mechanism": "ไม่มีโปรตีนลาเท็กซ์ ปลายนิ้วกันลื่น", "spec": "บรรจุ 100 ชิ้น/กล่อง (S / M / L)",
+      "bestFor": "โรงงานแปรรูปอาหาร, ห้องครัวอุตสาหกรรม"
+    },
+    "honeywell-75001l": {
+      "id": "honeywell-75001l", "catId": "3406", "brand": "HONEYWELL",
+      "name": "ตลับกรองไอระเหยสารอินทรีย์ North", "sku": "75001L", "icon": "😷", "image": "",
+      "std": "NIOSH Approved", "safetyLevel": "ป้องกันไอระเหยสารอินทรีย์ (OV)",
+      "mechanism": "ใช้ร่วมกับหน้ากาก Honeywell Series 5500 / 7700", "spec": "บรรจุ 2 ชิ้น/แพ็ก",
+      "bestFor": "งานพ่นสี, งานสารตัวทำละลาย, โรงงานปิโตรเคมี"
+    },
+    "mk-9600-n95vov": {
+      "id": "mk-9600-n95vov", "catId": "3406", "brand": "SafetyMart",
+      "name": "หน้ากากกรองอนุภาค N95 พร้อมวาล์ว", "sku": "MK-9600-N95VOV", "icon": "😷", "image": "",
+      "std": "NIOSH N95", "safetyLevel": "กรองฝุ่นขนาดเล็กได้ 95%",
+      "mechanism": "มีวาล์วระบายความร้อนและชั้นคาร์บอนลดกลิ่น", "spec": "สายรัดศีรษะกระชับใบหน้า",
+      "bestFor": "งานเจียร, งานขัด, ฝุ่นละอองในโรงงาน"
+    },
+    "synos-1221": {
+      "id": "synos-1221", "catId": "3404", "brand": "SYNOS",
+      "name": "แว่นครอบตานิรภัยกันสารเคมีกระเด็น", "sku": "1221-HC-CL", "icon": "🥽", "image": "",
+      "std": "ANSI Z87.1", "safetyLevel": "ป้องกันละอองสารเคมีและสะเก็ด",
+      "mechanism": "ขอบยางนิ่มแนบสนิท สวมทับแว่นสายตาได้", "spec": "เลนส์ใสเคลือบกันรอยขีดข่วน",
+      "bestFor": "ห้องปฏิบัติการ, งานผสมสารเคมี, งานเจียร"
+    },
+    "asguard-beat": {
+      "id": "asguard-beat", "catId": "3405", "brand": "ASGUARD",
+      "name": "รองเท้าเซฟตี้หัวคอมโพสิต รุ่น BEAT", "sku": "ASGUARD-BEAT", "icon": "🥾", "image": "",
+      "std": "มอก. 523-2554", "safetyLevel": "รับแรงกระแทก 200 จูล / พื้นกันน้ำมัน",
+      "mechanism": "หัวคอมโพสิตน้ำหนักเบา ไม่นำไฟฟ้า", "spec": "ไซส์ 37 - 46",
+      "bestFor": "งานคลังสินค้า, งานเครื่องจักร, งานซ่อมบำรุง"
+    },
+    "harness-pro": {
+      "id": "harness-pro", "catId": "3408", "brand": "SafetyMart",
+      "name": "ชุดเข็มขัดนิรภัยเต็มตัวพร้อมเชือกตะขอคู่", "sku": "HARNESS-PRO", "icon": "🦺", "image": "",
+      "std": "EN361 / EN355", "safetyLevel": "ป้องกันการตกจากที่สูงมาตรฐานสากล",
+      "mechanism": "มีตัวดูดซับแรงกระชาก (Shock Absorber)", "spec": "ปรับขนาดได้รอบตัว รับน้ำหนักได้สูง",
+      "bestFor": "งานก่อสร้าง, งานซ่อมบำรุงหลังคาและโครงสร้างสูง"
+    },
+    "loto-kit": {
+      "id": "loto-kit", "catId": "3410", "brand": "MASTER LOCK",
+      "name": "ชุดกุญแจและป้ายล็อกเอาต์นิรภัย (LOTO)", "sku": "LOTO-KIT", "icon": "🔒", "image": "",
+      "std": "OSHA Standard", "safetyLevel": "ล็อกแหล่งพลังงานขณะซ่อมบำรุง",
+      "mechanism": "แม่กุญแจฉนวนกันไฟฟ้าพร้อมป้ายเตือน", "spec": "ครบชุดพร้อมกระเป๋าพกพา",
+      "bestFor": "ฝ่ายซ่อมบำรุง, วิศวกรโรงงาน, งานไฟฟ้า"
+    }
+  }
+}
